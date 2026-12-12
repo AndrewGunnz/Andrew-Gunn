@@ -1,0 +1,225 @@
+/* =========================================================
+   About: editorial, same type system as the hero
+   (uses the "Hero Display" / "Hero Text" faces from hero.css)
+   ========================================================= */
+
+.about {
+  --about-pad: clamp(16px, 2.4vw, 40px);
+  --about-display: "Hero Display", "Montserrat", "Arial Black", Impact, sans-serif;
+  position: relative;
+  padding: clamp(96px, 14vw, 220px) var(--about-pad) clamp(80px, 10vw, 160px);
+  background: var(--hero-bg, #0b0b0b);
+  color: var(--hero-ink, #f2efe9);
+  font-family: "Hero Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.about *, .about *::before, .about *::after { box-sizing: border-box; }
+.about p { margin: 0; }
+
+/* ---------- Top labels ---------- */
+.about__top {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: clamp(28px, 4vw, 64px);
+  border-bottom: 1px solid rgba(242, 239, 233, 0.16);
+}
+.about__label {
+  font-size: clamp(11px, 0.85vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.about__label--right { color: var(--hero-ink-dim); }
+
+/* ---------- Display type ---------- */
+.about__title,
+.about__lead,
+.about__nos,
+.about__big {
+  font-family: var(--about-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+}
+
+.about__title {
+  margin: 0;
+  font-size: clamp(56px, 11.2vw, 240px);
+  line-height: 0.84;
+}
+.about__title-line { display: block; }
+.about__title-line:last-child { padding-left: 0.9em; }   /* editorial stagger */
+
+.about .about__lead {
+  max-width: 17ch;
+  margin: clamp(56px, 8vw, 140px) 0 0 auto;
+  font-size: clamp(34px, 5.6vw, 116px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-align: right;
+}
+.about__lead .w {
+  display: inline-block;
+  opacity: var(--o, 0.16);
+  transition: opacity 0.25s linear;
+}
+
+/* ---------- Body copy grid ---------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--about-pad);
+  margin-top: clamp(64px, 9vw, 160px);
+  padding-top: 18px;
+  border-top: 1px solid rgba(242, 239, 233, 0.16);
+}
+.about__index {
+  grid-column: 1 / span 4;
+  font-size: clamp(11px, 0.85vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hero-ink-dim);
+}
+.about__copy { grid-column: 5 / -1; }
+.about__copy p {
+  font-size: clamp(22px, 2.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--hero-ink-dim);
+}
+.about__copy em,
+.about__copy strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--hero-ink);
+}
+
+/* ---------- Quote ---------- */
+.about__quote {
+  position: relative;
+  margin: clamp(80px, 11vw, 200px) 0 0;
+  padding-left: clamp(48px, 9vw, 180px);
+}
+.about__quote::before {
+  content: "“";
+  position: absolute;
+  left: 0;
+  top: -0.08em;
+  font-family: var(--about-display);
+  font-weight: 900;
+  font-size: clamp(96px, 13vw, 260px);
+  line-height: 1;
+}
+.about__quote p {
+  max-width: 26ch;
+  font-size: clamp(26px, 3.6vw, 68px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.about__quote strong {
+  font-family: var(--about-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+}
+
+/* ---------- No / No / Yes ---------- */
+.about__nos {
+  margin: clamp(80px, 11vw, 200px) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(34px, 6.6vw, 140px);
+  line-height: 0.95;
+}
+.about__nos li + li { margin-top: 0.12em; }
+.about__strike {
+  color: #55534f;   /* solid (not rgba) so overlapping tight-tracked letters don’t show seams */
+  /* line drawn through every wrapped line of text */
+  background: linear-gradient(var(--hero-ink), var(--hero-ink)) no-repeat 0 54% / 0% 0.09em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 1s cubic-bezier(0.7, 0, 0.2, 1) 0.45s;
+}
+.about__nos .is-visible .about__strike { background-size: 100% 0.09em; }
+.about__yes { max-width: 20ch; margin-top: 0.35em !important; }
+
+/* ---------- CTA ---------- */
+.about__cta {
+  margin-top: clamp(96px, 13vw, 240px);
+  padding-top: 18px;
+  border-top: 1px solid rgba(242, 239, 233, 0.16);
+}
+.about__ask {
+  max-width: 34ch;
+  font-size: clamp(20px, 2vw, 34px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.about__know {
+  margin-top: 0.6em !important;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hero-ink-dim);
+}
+.about__big {
+  display: block;
+  margin-top: clamp(40px, 5vw, 90px);
+  color: var(--hero-ink);
+  text-decoration: none;
+  font-size: clamp(52px, 12vw, 250px);
+  line-height: 0.84;
+}
+.about__big-line { display: block; }
+.about__big-accent {
+  color: #55534f;   /* solid (not rgba) so overlapping tight-tracked letters don’t show seams */
+  transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about__arrow {
+  display: inline-block;
+  margin-left: 0.08em;
+  font-size: 0.55em;
+  vertical-align: 0.35em;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about__big:hover .about__big-accent,
+.about__big:focus-visible .about__big-accent { color: var(--hero-ink); }
+.about__big:hover .about__arrow,
+.about__big:focus-visible .about__arrow { transform: translate(0.12em, -0.12em) rotate(45deg); }
+
+/* ---------- Scroll reveal ---------- */
+.about [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about [data-reveal].is-visible { opacity: 1; transform: none; }
+.no-js .about [data-reveal] { opacity: 1; transform: none; }
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 860px) {
+  .about__grid { grid-template-columns: 1fr; row-gap: 18px; }
+  .about__index, .about__copy { grid-column: 1 / -1; }
+  .about .about__lead { max-width: none; text-align: left; margin-left: 0; }
+  .about__title-line:last-child { padding-left: 0; }
+  .about__quote { padding-left: 0; padding-top: 72px; }
+  .about__quote::before { top: -10px; font-size: 110px; }
+}
+@media (max-width: 640px) {
+  .about__title { font-size: 15vw; }
+  .about__nos { font-size: 9.6vw; }
+  .about__big { font-size: 13.6vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .about__lead .w { opacity: 1 !important; }
+  .about__strike { background-size: 100% 0.09em; transition: none; }
+}

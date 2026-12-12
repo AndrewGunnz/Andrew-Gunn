@@ -9,6 +9,7 @@
   <link rel="preload" href="assets/fonts/montserrat-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/andrew-avatar.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/about.css">
 </head>
 <body>
 
@@ -50,9 +51,60 @@
   <!-- =================== /HERO ===================== -->
 
   <main id="main">
-    <!-- Remaining site sections go here (Work, About, Contact). -->
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about" id="about" aria-labelledby="about-title">
+
+      <div class="about__top" data-reveal>
+        <span class="about__label">(About)</span>
+        <span class="about__label about__label--right">Web design &amp; AI</span>
+      </div>
+
+      <h2 class="about__title" id="about-title" data-reveal>
+        <span class="about__title-line">Hey, I’m</span>
+        <span class="about__title-line">Andrew Gunn.</span>
+      </h2>
+
+      <p class="about__lead" data-words>I build badass websites and make AI work for your business.</p>
+
+      <div class="about__grid">
+        <span class="about__index" data-reveal>01 — Philosophy</span>
+        <div class="about__copy">
+          <p data-reveal>I believe websites should look <em>sexy</em>, feel <em>effortless</em> and, most importantly, <em>convert</em>. Because looking good is great, but looking good and making money? Even better.</p>
+        </div>
+      </div>
+
+      <blockquote class="about__quote" data-reveal>
+        <p>To me, web design is an art form. <strong>Think Banksy meets Picasso,</strong> but with a keyboard, an unhealthy obsession with typography and a thing for clean animations.</p>
+      </blockquote>
+
+      <div class="about__grid">
+        <span class="about__index" data-reveal>02 — AI</span>
+        <div class="about__copy">
+          <p data-reveal>I also integrate AI into businesses to <em>simplify the complicated</em>, <em>automate the boring</em> and give you back your most valuable asset: <strong>time.</strong></p>
+        </div>
+      </div>
+
+      <ul class="about__nos" aria-label="How I work">
+        <li data-reveal data-strike><span class="about__strike">No generic templates.</span></li>
+        <li data-reveal data-strike><span class="about__strike">No unnecessary complexity.</span></li>
+        <li class="about__yes" data-reveal>Just great design, smart technology and real results.</li>
+      </ul>
+
+      <div class="about__cta">
+        <p class="about__ask" data-reveal>Want to look better online, turn clicks into customers and use AI before AI uses you?</p>
+        <p class="about__know" data-reveal>You know what to do.</p>
+        <a class="about__big" href="#contact" data-reveal>
+          <span class="about__big-line">Let’s make</span>
+          <span class="about__big-line">something</span>
+          <span class="about__big-line"><span class="about__big-accent">badass.</span><span class="about__arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+    </section>
+    <!-- =================== /ABOUT ===================== -->
   </main>
 
   <script src="assets/js/hero.js" defer></script>
+  <script src="assets/js/about.js" defer></script>
 </body>
 </html>
