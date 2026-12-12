@@ -51,7 +51,11 @@
     const bottomGap = heroR.bottom - avatar.getBoundingClientRect().bottom; // negative: avatar bleeds off the bottom
     const desktop = window.innerWidth > 1024 && getComputedStyle(title).flexDirection !== "column";
     // desktop: let the hair rise into the name so it covers ~1/3 of the "W"
-    const gap = desktop ? -fontSize * OVERLAP : Math.max(18, fontSize * 0.12) + 14;
+    const mobile = window.innerWidth <= 640;
+    // mobile: the hair just kisses the bottom of "GUNN"
+    const gap = desktop ? -fontSize * OVERLAP
+              : mobile ? -fontSize * 0.07
+              : Math.max(18, fontSize * 0.12) + 14;
     const room = heroR.height - bottomGap - titleBottom - gap;
     avatar.style.height = Math.max(160, Math.min(maxH, room)) + "px";
   }
@@ -69,7 +73,7 @@
   const start = () =>
     requestAnimationFrame(() => {
       hero.classList.add("is-in");
-      setTimeout(() => hero.classList.add("is-ready"), reduceMotion ? 0 : 1900);
+      setTimeout(() => hero.classList.add("is-ready"), reduceMotion ? 0 : 2200);
     });
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
   const imgReady = img.complete ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; });
