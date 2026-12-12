@@ -236,24 +236,31 @@
 
 /* ---------- Tablet / mobile ---------- */
 @media (max-width: 860px) {
-  /* statement above the image; image cropped to Andrew, the monitor and his watch */
-  .about__scene { width: auto; height: auto; margin: clamp(56px, 12vw, 96px) 0 0; }
+  /* one poster, not two blocks: the statement (smaller than the title, so the title leads)
+     sits over the image's dark top fade; the image runs edge to edge, cropped to
+     Andrew, the monitor and his watch */
+  .about__scene { width: auto; height: auto; margin: clamp(36px, 9vw, 72px) 0 0; }
   .about .about__statement {
-    position: static;
+    position: relative;
+    z-index: 2;
+    left: auto;
     display: block;
     width: auto;
-    max-width: 14ch;
-    font-size: clamp(32px, 8.6vw, 64px);
-    line-height: 0.96;
+    max-width: 17ch;
+    font-size: clamp(26px, 7.4vw, 54px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
   .about__media {
+    width: calc(100% + 2 * var(--about-pad));
     height: auto;
-    margin: clamp(28px, 6vw, 48px) calc(-1 * var(--about-pad)) 0;   /* full-bleed on small screens */
+    margin: clamp(-44px, -5.5vw, -18px) calc(-1 * var(--about-pad)) 0;   /* tuck under the statement */
     aspect-ratio: 1202 / 901;
-    max-height: 62vh;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 84%, transparent 100%);
   }
+  .about .about__scene + .about__copy { margin-top: clamp(40px, 10vw, 72px); }
   .about__img { object-position: 60% 30%; }
   .about__title-line:last-child { padding-left: 0; }
   .about .about__copy,
