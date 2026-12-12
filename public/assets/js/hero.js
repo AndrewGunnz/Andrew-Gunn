@@ -36,7 +36,21 @@
       const sp = title.querySelector(".hero__space").getBoundingClientRect().width;
       width = r.reduce((a, b) => a + b.width, 0) + sp;
     }
-    title.style.fontSize = (100 * target) / width + "px";
+    const size = (100 * target) / width;
+    title.style.fontSize = size + "px";
+    placeAvatar(size);
+  }
+
+  /* ---- Size the avatar so it starts just below the name and never covers it ---- */
+  function placeAvatar(fontSize) {
+    avatar.style.height = "";
+    const maxH = avatar.getBoundingClientRect().height;          // CSS max (vh based)
+    const heroR = hero.getBoundingClientRect();
+    const titleBottom = title.getBoundingClientRect().bottom - heroR.top - (parseFloat(title.style.transform.split(",")[1]) || 0);
+    const bottomGap = heroR.bottom - avatar.getBoundingClientRect().bottom; // negative: avatar bleeds off the bottom
+    const gap = Math.max(18, fontSize * 0.12) + 14;              // breathing room + float/parallax travel
+    const room = heroR.height - bottomGap - titleBottom - gap;
+    avatar.style.height = Math.max(160, Math.min(maxH, room)) + "px";
   }
 
   fit();
