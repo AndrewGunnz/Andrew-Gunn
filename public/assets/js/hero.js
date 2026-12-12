@@ -42,13 +42,16 @@
   }
 
   /* ---- Size the avatar so it starts just below the name and never covers it ---- */
+  const OVERLAP = 0.26; // in em of the headline; tuned so the hair covers about a third of the W
   function placeAvatar(fontSize) {
     avatar.style.height = "";
     const maxH = avatar.getBoundingClientRect().height;          // CSS max (vh based)
     const heroR = hero.getBoundingClientRect();
     const titleBottom = title.getBoundingClientRect().bottom - heroR.top - (parseFloat(title.style.transform.split(",")[1]) || 0);
     const bottomGap = heroR.bottom - avatar.getBoundingClientRect().bottom; // negative: avatar bleeds off the bottom
-    const gap = Math.max(18, fontSize * 0.12) + 14;              // breathing room + float/parallax travel
+    const desktop = window.innerWidth > 1024 && getComputedStyle(title).flexDirection !== "column";
+    // desktop: let the hair rise into the name so it covers ~1/3 of the "W"
+    const gap = desktop ? -fontSize * OVERLAP : Math.max(18, fontSize * 0.12) + 14;
     const room = heroR.height - bottomGap - titleBottom - gap;
     avatar.style.height = Math.max(160, Math.min(maxH, room)) + "px";
   }

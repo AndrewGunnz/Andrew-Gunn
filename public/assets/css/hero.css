@@ -133,8 +133,8 @@ html, body { margin: 0; background: var(--hero-bg); }
   z-index: 2;
   left: 50%;
   bottom: -2.5vh;              /* hides the shirt's bottom edge while floating */
-  height: 87vh;
-  height: 87svh;
+  height: 95vh;
+  height: 95svh;
   aspect-ratio: 625 / 708;
   transform: translate3d(-50%, 0, 0);
   pointer-events: none;
