@@ -1,4 +1,4 @@
-/* About: word-by-word lead highlight (the one authored moment) + strike-through on the "No..." lines */
+/* About: workstation scene reveal (the one authored moment) + strike-through on the "No..." lines */
 (function () {
   const about = document.querySelector(".about");
   if (!about) return;
@@ -20,31 +20,20 @@
     strikes.forEach((el) => io.observe(el));
   }
 
-  /* ---- Lead sentence: words light up as you scroll through it ---- */
-  const lead = about.querySelector("[data-words]");
-  if (!lead) return;
-  const words = lead.textContent.trim().split(/\s+/);
-  lead.setAttribute("aria-label", lead.textContent.trim());
-  lead.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
-  const spans = Array.from(lead.querySelectorAll(".w"));
-  if (reduceMotion) return;
-
-  let ticking = false;
-  function update() {
-    ticking = false;
-    const r = lead.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // 0 when the lead's top hits 85% of the viewport, 1 when its bottom reaches 45%
-    const start = vh * 0.85, end = vh * 0.45;
-    const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
-    const lit = p * spans.length;
-    spans.forEach((s, i) => {
-      const o = Math.min(1, Math.max(0, lit - i));
-      s.style.setProperty("--o", (0.18 + o * 0.82).toFixed(3));
-    });
+  /* ---- Workstation scene: reveal image + statement once, when a quarter is in view ---- */
+  const scene = about.querySelector("[data-scene]");
+  if (scene && "IntersectionObserver" in window) {
+    const r = scene.getBoundingClientRect();
+    // arm only if it starts below the fold, so nothing already on screen blinks out
+    if (r.top > window.innerHeight * 0.9) {
+      scene.classList.add("is-armed");
+      const so = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          scene.classList.add("is-visible");
+          so.disconnect();
+        }
+      }, { threshold: 0.25 });
+      so.observe(scene);
+    }
   }
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
 })();
