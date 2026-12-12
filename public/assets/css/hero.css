@@ -157,6 +157,12 @@ html, body { margin: 0; background: var(--hero-bg); }
   opacity: 0;
   transform: translateY(12%) scale(0.96);
   transition: transform 1.4s var(--hero-ease) 0.45s, opacity 1s var(--hero-ease) 0.45s;
+  /* soft rim glow in the site's warm off-white (#f2efe9): a tight edge light plus a wide halo.
+     Sized in vh so it scales with the avatar on every screen. */
+  filter:
+    drop-shadow(0 0 0.25vh rgba(242, 239, 233, 0.55))
+    drop-shadow(0 0 1.6vh rgba(242, 239, 233, 0.32))
+    drop-shadow(0 0 6vh rgba(242, 239, 233, 0.16));
 }
 .hero.is-in .hero__avatar-img { opacity: 1; transform: none; }
 
