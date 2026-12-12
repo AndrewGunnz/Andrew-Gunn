@@ -1,23 +1,23 @@
-/* About: scroll reveals + word-by-word lead highlight */
+/* About: word-by-word lead highlight (the one authored moment) + strike-through on the "No..." lines */
 (function () {
   const about = document.querySelector(".about");
   if (!about) return;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- Reveal blocks as they enter the viewport ---- */
-  const items = about.querySelectorAll("[data-reveal]");
+  /* ---- Strike through the "No..." lines once they are in view ---- */
+  const strikes = about.querySelectorAll("[data-strike]");
   if (reduceMotion || !("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-visible"));
+    strikes.forEach((el) => el.classList.add("is-struck"));
   } else {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          e.target.classList.add("is-visible");
+          e.target.classList.add("is-struck");
           io.unobserve(e.target);
         }
       });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
-    items.forEach((el) => io.observe(el));
+    }, { rootMargin: "0px 0px -20% 0px", threshold: 0.6 });
+    strikes.forEach((el) => io.observe(el));
   }
 
   /* ---- Lead sentence: words light up as you scroll through it ---- */
@@ -40,7 +40,7 @@
     const lit = p * spans.length;
     spans.forEach((s, i) => {
       const o = Math.min(1, Math.max(0, lit - i));
-      s.style.setProperty("--o", (0.16 + o * 0.84).toFixed(3));
+      s.style.setProperty("--o", (0.18 + o * 0.82).toFixed(3));
     });
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
