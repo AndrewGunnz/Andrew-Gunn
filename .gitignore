@@ -1,2 +1,9 @@
 node_modules
 .wrangler
+
+# Impeccable (design checker): downloaded engine binaries and runtime caches
+.claude/skills/impeccable/scripts/bin/
+**/.impeccable/hook.cache.json
+.impeccable/live/
+# Taste skill: scratch output of its browser checks (its .taste-skill/history files stay tracked)
+.taste-skill/*.log
