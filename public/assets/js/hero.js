@@ -73,7 +73,7 @@
   const start = () =>
     requestAnimationFrame(() => {
       hero.classList.add("is-in");
-      setTimeout(() => hero.classList.add("is-ready"), reduceMotion ? 0 : 2200);
+      setTimeout(() => hero.classList.add("is-ready"), reduceMotion ? 0 : 3000);
     });
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
   const imgReady = img.complete ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; });
@@ -91,20 +91,41 @@
     });
   }
 
-  /* ---- Mouse parallax (desktop only) ---- */
-  if (!finePointer) return;
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+  /* ---- Parallax: follows the mouse on desktop, follows taps/drags on touch ---- */
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, releaseTimer = null, touchDown = false;
 
-  hero.addEventListener("pointermove", (e) => {
+  function aim(e) {
     const r = hero.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;   // -1 .. 1
-    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));   // -1 .. 1
+    ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
     if (!raf) raf = requestAnimationFrame(tick);
-  });
-  hero.addEventListener("pointerleave", () => {
+  }
+  function recenter() {
     tx = 0; ty = 0;
     if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse") aim(e);
+    else if (touchDown) aim(e);
   });
+  hero.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") recenter(); });
+
+  // touch: tap beside the head and it leans that way, then drifts back to centre
+  hero.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    touchDown = true;
+    clearTimeout(releaseTimer);
+    aim(e);
+  });
+  const release = (e) => {
+    if (e.pointerType === "mouse") return;
+    touchDown = false;
+    clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(recenter, 1200);
+  };
+  hero.addEventListener("pointerup", release);
+  hero.addEventListener("pointercancel", release);
 
   function tick() {
     cx += (tx - cx) * 0.07;
