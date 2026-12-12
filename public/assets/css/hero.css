@@ -101,12 +101,11 @@ html, body { margin: 0; background: var(--hero-bg); }
   letter-spacing: -0.055em;
   color: var(--hero-ink);
   text-transform: uppercase;
-  /* soft glow in the site's warm off-white (#f2efe9): a tight edge light plus a wide halo,
-     sized in em so it scales with the name on every screen */
+  /* a thin line of light hugging the letter edges, in the site's warm off-white (#f2efe9);
+     no wide haze. Sized in em so it scales with the name. */
   text-shadow:
-    0 0 0.03em rgba(242, 239, 233, 0.55),
-    0 0 0.16em rgba(242, 239, 233, 0.30),
-    0 0 0.55em rgba(242, 239, 233, 0.14);
+    0 0 1px rgba(242, 239, 233, 0.9),
+    0 0 0.035em rgba(242, 239, 233, 0.45);
   will-change: transform;
   user-select: none;
 }
