@@ -12,7 +12,7 @@
 .about {
   --about-pad: clamp(16px, 2.4vw, 40px);
   --about-display: "Hero Display", "Montserrat", sans-serif;
-  --about-dim: #827f79;          /* 4.8:1 on the background: secondary and struck-out text */
+  --about-dim: var(--hero-ink, #f2efe9);   /* all About text in the soft white */
   --about-ease: cubic-bezier(0.23, 1, 0.32, 1);   /* ease-out-quint */
   position: relative;
   padding: clamp(120px, 16vw, 260px) var(--about-pad) clamp(96px, 12vw, 200px);
@@ -175,14 +175,15 @@
 .about__nos li + li { margin-top: 0.12em; }
 .about__strike {
   color: var(--about-dim);
-  /* the line is drawn through every wrapped line of text */
-  background: linear-gradient(var(--hero-ink), var(--hero-ink)) no-repeat 0 54% / 0% 0.09em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size 0.7s cubic-bezier(0.77, 0, 0.175, 1) 0.15s;   /* ease-in-out: it travels across the screen */
+  /* a strike-through drawn on top of the white letters in the background colour, so it
+     reads as a cut through them; it fades in when the line scrolls into view */
+  text-decoration-line: line-through;
+  text-decoration-thickness: 0.09em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.15s;
 }
-.about__nos li:nth-child(2) .about__strike { transition-delay: 0.3s; }
-.about__nos .is-struck .about__strike { background-size: 100% 0.09em; }
+.about__nos li:nth-child(2) .about__strike { transition-delay: 0.35s; }
+.about__nos .is-struck .about__strike { text-decoration-color: var(--hero-bg, #0b0b0b); }
 .about__yes { max-width: 20ch; margin-top: 0.35em !important; }
 
 /* ---------- CTA ---------- */
@@ -280,5 +281,5 @@
   .about__scene.is-armed .about__img { transform: none; transition: none; }
   .about__scene.is-armed .about__statement { transform: none; transition: opacity 0.4s ease; }
   .about__scene.is-armed.is-visible .about__media { opacity: 1; }
-  .about__strike { background-size: 100% 0.09em; transition: none; }
+  .about__strike { text-decoration-color: var(--hero-bg, #0b0b0b); transition: none; }
 }
